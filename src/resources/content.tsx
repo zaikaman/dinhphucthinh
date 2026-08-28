@@ -115,6 +115,26 @@ const about: About = {
     title: "Projects & Wins",
     experiences: [
       {
+        company: "VibeLaunch AI",
+        timeframe: "2026",
+        role: "1st Place Winner (Business & Global Impact Tracks) - HackOnVibe 2026",
+        achievements: [
+          <>
+            Built an autonomous mobile app growth engine that executes 6 parallel growth pipelines
+            from git release tags, app store URLs, or app profiles.
+          </>,
+          <>
+            Integrated Remotion for programmatic 30fps short-form video generation in 3D device frames
+            with synchronized Edge Neural TTS voiceover and in-browser hardware-accelerated MP4 export.
+          </>,
+          <>
+            Developed community demand radar with semantic intent scoring on Reddit/X, universal
+            deep-link routing with deferred attribution, and CI/CD webhook release orchestrators.
+          </>,
+        ],
+        images: [],
+      },
+      {
         company: "ChronicleAI",
         timeframe: "2026",
         role: "2nd Place Winner - KeeperHub The Last Mile Hackathon",

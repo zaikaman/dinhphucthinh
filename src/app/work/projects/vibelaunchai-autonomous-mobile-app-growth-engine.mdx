@@ -1,0 +1,87 @@
+---
+title: "VibeLaunch AI - Autonomous Mobile App Growth & Promotion Engine"
+publishedAt: "2026-08-28"
+summary: "1st Place Winner in both Business Success Track and Global Impact Track at HackOnVibe 2026. VibeLaunch AI is an autonomous, code-first growth engine that transforms git tags and app store URLs into 30fps Remotion viral teasers, multilingual ASO matrices, Reddit/X community demand radar, and universal smart routing."
+images:
+  - "/images/projects/project-01/vibelaunchai.jpg"
+  - "/images/projects/project-01/image-01.jpg"
+team:
+  - name: "Thinh Dinh"
+    role: "Software Engineer"
+    avatar: "/images/thinh-avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/th%E1%BB%8Bnh-%C4%91inh-aa8727395"
+github: "https://github.com/zaikaman/VibeLaunchAI"
+link: "https://dorahacks.io/buidl/47982"
+---
+
+## Context
+
+Every year, over **100,000 mobile applications** are built and published. Yet, **over 95% fail within their first 90 days**. The root cause is almost never code quality—it is **distribution friction**. Indie mobile developers, solo founders, and "vibe coders" face steep operational barriers when launching: strict App Store character constraints, complex multilingual localization across 5+ markets, expensive video production bottlenecks for TikTok and Reels, and missed high-intent user discussions across Reddit and X.
+
+**VibeLaunch AI** was engineered to solve distribution friction by transforming mobile app marketing into an **autonomous, code-first engineering workflow**. With a single GitHub release webhook or 1-line REST trigger, VibeLaunch AI ingests the mobile app's metadata, screenshots, or store URL, executing **6 parallel growth engines** automatically.
+
+## The 6 Core Growth Engines
+
+1. **Autonomous App Store Optimizer (ASO) & Competitor Gap Matrix**:
+   - Enforces strict character limits (Title ≤ 30c, Subtitle ≤ 30c, Keywords ≤ 100c) with zero trailing prepositions or truncations.
+   - Generates culturally adapted localized metadata across **5 global languages** (English, Spanish, German, Japanese, Portuguese) with individual Discoverability Scores (75–99).
+   - Identifies **Untapped Keyword Opportunities** against live competitors, categorizing vectors into *Golden Opportunity*, *Blue Ocean*, *High Intent Gap*, and *Niche Angle*.
+
+2. **Programmatic 30fps Video Generator & Client-Side MP4 Export**:
+   - Composites app screenshots into 3D device frames (**iPhone 16 Pro**, **iPhone 15**, **Google Pixel 9**, **iPad Pro 13**) using **Remotion** (`@remotion/player` and `@remotion/web-renderer`).
+   - Integrates **Microsoft Edge Neural TTS** across 11 voices (Andrew, Jenny, Keita, Nanami, Florian, Katja, Alvaro, Elvira, Henri, Antonio) with dynamic byte-duration audio synchronization.
+   - Features built-in background beats (Lo-Fi Chillhop, Cyber Tech Pulse, Ambient Shimmer) with studio volume faders and **client-side hardware-accelerated H.264/AAC MP4 video export** directly in browser with zero server compute costs.
+
+3. **Community Demand Radar & Authentic Pitch Drafter**:
+   - Uses Tavily AI Search to query live discussions on **Reddit** (`r/SideProject`, `r/iosapps`, `r/androidapps`, `r/productivity`), **X**, and **IndieHackers**.
+   - Scores real purchase/download intent (0–100%) and drafts empathetic, context-aware conversational responses instead of link spam.
+
+4. **Dynamic Smart Deep-Link & Universal Referral Router**:
+   - Provides a universal shortlink (`/r/:appSlug`) that dynamically detects User-Agents:
+     - **iOS**: Instant redirect to Apple App Store or TestFlight.
+     - **Android**: Instant redirect to Google Play with **deferred install referrer parameters** (`utm_source`, `utm_campaign`, `ref`).
+     - **Desktop**: Renders a dynamic, branded landing page with live store badges, screenshot carousel, and instant QR code mobile handoff.
+
+5. **Multi-Channel Launch Campaign Pack Hub**:
+   - Generates platform-native copy for **Product Hunt** (strict ≤ 55c tagline and maker comment), viral 5-post **X threads** (≤ 280c per post), **LinkedIn** founder narratives, and **Discord** community Markdown.
+
+6. **Autonomous CI/CD Release Orchestrator & Webhooks**:
+   - Ingests release events directly from GitHub Actions on `git tag` push (`POST /api/orchestrator/release`).
+   - Dispatches formatted **Discord Rich Embeds** and **Slack Block Kit** alerts.
+   - Protected with HMAC-SHA256 stateless capability authorization and strict SSRF private network isolation.
+
+## Product Scope & Surfaces
+
+- **1-Click Store URL Import**: Paste any App Store or Google Play link to automatically extract live icons, ratings, screenshots, and descriptions.
+- **Interactive In-Browser Remotion Player**: Frame-accurate 30fps preview with timeline scrubbing, device frame swapping, and live audio mixing.
+- **Interactive Device Emulator**: Real-time preview sandbox for testing iOS, Android, and Desktop deep-link routing and QR code generation.
+- **Live Outbound Dispatcher**: Instant webhook notifications to Discord servers and Slack channels triggered on release events.
+
+## System Architecture & Technology Stack
+
+VibeLaunch AI is structured as a full-stack monorepo uniting an Express backend, React client, Remotion video engine, and external AI services:
+
+- **Backend Core**: Node.js, Express, TypeScript, and asynchronous pipeline orchestrators.
+- **AI & NLP Inference**: Google Gemini 3.1 Flash-Lite for structured JSON generation, ASO keyword extraction, intent classification, and multi-channel copywriting.
+- **Web & Competitor Search**: Tavily AI Search API and Apple iTunes Lookup API for real-time competitor discovery and community thread discovery.
+- **Video Engine & MP4 Export**: Remotion (`@remotion/player` + `@remotion/web-renderer`) for 30fps React video composition and client-side hardware-accelerated H.264/AAC MP4 rendering.
+- **Voice Synthesis**: Microsoft Edge Neural TTS (`msedge-tts`) with automated timeline byte synchronization.
+- **Database & Persistence**: Supabase PostgreSQL for apps, storyboards, ASO packages, and referral attribution telemetry.
+- **Frontend Dashboard**: React 18, Vite, and responsive dark-mode glassmorphic interface.
+
+## Key Engineering Decisions
+
+- **Stateless Anonymous Capability Authorization**: Eliminates signup friction during hackathon evaluation by issuing HMAC-SHA256 capability tokens (`v1.<payload>.<sig>`) that cryptographically enforce ownership on all app mutations (`PATCH`, `DELETE`, webhook configs, ASO/video artifacts).
+- **Client-Side Hardware MP4 Encoding**: Uses `@remotion/web-renderer` with WebCodecs to render vertical 9:16 MP4 videos directly on the client's GPU, dropping cloud rendering costs to zero.
+- **Strict Store Constraint Enforcement**: Zero-tolerance regex and length validation ensuring titles, subtitles, keywords, and Product Hunt taglines never cut off mid-word or violate character maximums.
+- **SSRF Network Isolation**: Webhook endpoints enforce strict domain allowlists (official Discord and Slack API hosts only), block loopback/private IP ranges (`127.0.0.1`, `10.x`, `192.168.x`, `169.254.x`), and use 5-second abort controller timeouts.
+
+## Production Standards & Verification
+
+- **82 Automated Tests Passing**: Comprehensive test coverage across 13 test suites (`Vitest` + `Supertest`) validating stateless HMAC authorization, User-Agent resolution, deep linking, SSRF filtering, and orchestrator pipelines.
+- **100% Production Backend**: Zero mock endpoints, real asynchronous pipelines, Supabase PostgreSQL persistence, and hardware-accelerated WebCodecs rendering.
+- **High-Margin Unit Economics**: Sub-$0.03 compute cost per full release bundle, offering >94% gross margin for commercial deployment.
+
+## Result
+
+VibeLaunch AI won **First Place in both Business Track ($150 Prize Pool) and Global Impact Track** at **HackOnVibe 2026**, judged by industry representatives from US Big Tech (including Salesforce), recognized for delivering the most practical and functional code integration for mobile application growth and automated promotion.
