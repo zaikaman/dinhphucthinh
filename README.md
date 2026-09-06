@@ -18,11 +18,14 @@ This portfolio showcases my hackathon-winning projects — things that started a
 
 | Project | Recognition | Description |
 |---|---|---|
-| **CodeForgeAI** | 🏆 ADK-TS Hackathon Winner | Multi-agent developer platform with intelligent routing, code generation, and GitHub MCP integration |
-| **RogueAgent** | 🏆 Agent Arena Hackathon Winner | Autonomous multi-agent crypto intelligence and 24/7 trading oracle |
-| **KaspaClash** | 🏆 Kaspathon Winner | Blockchain-powered PvP fighting game with wallet, matchmaking, and live betting |
-| **LegalEagle** | 🏆 Abysshub Hackathon Winner | Contract risk scanner with clause-level heatmaps and AI-generated redlines |
-| **Narrato** | 🏆 Shov's Coding Challenge Winner | Prompt-to-story pipeline with illustrations, narration, and PDF export |
+| **VibeLaunch AI** | 🏆 1st Place (Business & Global Impact Tracks) - HackOnVibe 2026 | Autonomous mobile app growth engine with Remotion video generation, multilingual ASO, and demand radar |
+| **ChronicleAI** | 🏆 2nd Place - KeeperHub The Last Mile Hackathon | Autonomous onchain AI research desk monetizing intelligence and executing policy-gated transactions |
+| **ClashX** | 🏆 Grand Prize & Track Winner - Pacifica Hackathon | Autonomous perpetuals trading bot platform with visual strategy composition and delegated execution |
+| **CodeForgeAI** | 🏆 1st Place (Agents Track) - ADK-TS Hackathon | Multi-agent developer platform with intelligent routing, code generation, and GitHub MCP integration |
+| **RogueAgent** | 🏆 1st Place - Agent Arena Hackathon | Autonomous multi-agent crypto intelligence and 24/7 trading oracle |
+| **KaspaClash** | 🏆 3rd Place & Best Beginner Project - Kaspathon | Blockchain-powered PvP fighting game with wallet, matchmaking, and live betting |
+| **LegalEagle** | 🏆 1st Place - Abysshub Hackathon | Contract risk scanner with clause-level heatmaps and AI-generated redlines |
+| **Narrato** | 🏆 1st Place - Shov's Coding Challenge | Prompt-to-story pipeline with illustrations, narration, and PDF export |
 
 ---
 

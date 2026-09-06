@@ -177,7 +177,7 @@ const about: About = {
       {
         company: "Narrato",
         timeframe: "2025",
-        role: "Winner - Shov's Coding Challenge",
+        role: "1st Place Winner - Shov's Coding Challenge",
         achievements: [
           <>
             Built a prompt-to-story pipeline that turns one idea into a complete story with text,
@@ -197,7 +197,7 @@ const about: About = {
       {
         company: "LegalEagle",
         timeframe: "2025",
-        role: "Winner - Abysshub Hackathon",
+        role: "1st Place Winner - Abysshub Hackathon",
         achievements: [
           <>
             Built a contract risk scanner that extracts PDF text, classifies clause-level risks, and
@@ -217,7 +217,7 @@ const about: About = {
       {
         company: "KaspaClash",
         timeframe: "2026",
-        role: "Winner - Kaspathon",
+        role: "3rd Place Winner & Best Beginner Project - Kaspathon",
         achievements: [
           <>
             Created a blockchain-powered PvP fighting game with wallet connection, matchmaking,
@@ -237,7 +237,7 @@ const about: About = {
       {
         company: "CodeForgeAI",
         timeframe: "2025",
-        role: "Winner - ADK-TS Hackathon",
+        role: "1st Place Winner (Agents Applications Track) - ADK-TS Hackathon",
         achievements: [
           <>
             Developed a multi-agent developer platform with intelligent routing, code generation,
@@ -257,7 +257,7 @@ const about: About = {
       {
         company: "RogueAgent",
         timeframe: "2025",
-        role: "Winner - Agent Arena Hackathon",
+        role: "1st Place Winner - Agent Arena Hackathon",
         achievements: [
           <>
             Built an autonomous multi-agent crypto intelligence and trading system that runs
