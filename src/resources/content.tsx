@@ -62,14 +62,14 @@ const home: Home = {
     display: true,
     title: (
       <Row gap="12" vertical="center">
-        <strong className="ml-4">ClashX</strong>{" "}
+        <strong className="ml-4">DreamPulse</strong>{" "}
         <Line background="brand-alpha-strong" vert height="20" />
         <Text marginRight="4" onBackground="brand-medium">
-          Pacifica Hackathon Grand + Track winner
+          Top 10 Winner — Somnia Hackathon
         </Text>
       </Row>
     ),
-    href: "/work/clashx-autonomous-trading-bot-platform",
+    href: "/work/dreampulse-ai-powered-trading-ecosystem",
   },
   subline: (
     <>
@@ -114,6 +114,26 @@ const about: About = {
     display: true,
     title: "Projects & Wins",
     experiences: [
+      {
+        company: "DreamPulse",
+        timeframe: "2026",
+        role: "Top 10 Winner - Somnia Hackathon",
+        achievements: [
+          <>
+            Built an institutional-grade cyber-financial trading ecosystem on Somnia Shannon Testnet
+            combining a pro CLOB terminal, AI Alpha Copilot, no-code visual strategy studio, and autonomous multi-agent swarms.
+          </>,
+          <>
+            Architected non-custodial EIP-1167 Smart Trading Account clones with ephemeral session delegation,
+            on-chain risk guardrails ($500 max trade, $5k daily volume cap), and cryptographically pinned owner withdrawals.
+          </>,
+          <>
+            Engineered 4 autonomous agent personas (Volt Sniper, Oracle Arb with 3-layer quantitative defense,
+            Titan MM, and Settlement Sweeper) executing over 1,400 verified testnet fills with 520 automated tests.
+          </>,
+        ],
+        images: [],
+      },
       {
         company: "VibeLaunch AI",
         timeframe: "2026",

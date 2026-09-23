@@ -18,6 +18,7 @@ This portfolio showcases my hackathon-winning projects — things that started a
 
 | Project | Recognition | Description |
 |---|---|---|
+| **DreamPulse** | 🏆 Top 10 Winner — Somnia Hackathon | AI-powered trading ecosystem on Somnia combining a pro CLOB terminal, AI Alpha Copilot, no-code strategies, and autonomous swarms |
 | **VibeLaunch AI** | 🏆 1st Place (Business & Global Impact Tracks) - HackOnVibe 2026 | Autonomous mobile app growth engine with Remotion video generation, multilingual ASO, and demand radar |
 | **ChronicleAI** | 🏆 2nd Place - KeeperHub The Last Mile Hackathon | Autonomous onchain AI research desk monetizing intelligence and executing policy-gated transactions |
 | **ClashX** | 🏆 Grand Prize & Track Winner - Pacifica Hackathon | Autonomous perpetuals trading bot platform with visual strategy composition and delegated execution |

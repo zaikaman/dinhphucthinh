@@ -1,0 +1,103 @@
+---
+title: "DreamPulse - AI-Powered Trading Ecosystem on Somnia"
+publishedAt: "2026-09-20"
+summary: "Top 10 Winner at the Somnia Hackathon. DreamPulse is an institutional-grade cyber-financial trading ecosystem combining an advanced CLOB terminal, AI Alpha Copilot, visual no-code strategies, and autonomous multi-agent trading swarms on Somnia."
+images:
+  - "/images/projects/project-01/dreampulse.jpg"
+  - "/images/projects/project-01/image-01.jpg"
+team:
+  - name: "Thinh Dinh"
+    role: "Software Engineer"
+    avatar: "/images/thinh-avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/th%E1%BB%8Bnh-%C4%91inh-aa8727395"
+github: "https://github.com/zaikaman/DreamPulse"
+link: "https://dreampulse-ai.vercel.app"
+---
+
+## Context
+
+Decentralized Central Limit Order Book (CLOB) prediction markets are among the fastest-growing primitives in Web3. However, venues built on rolling event contracts face five severe structural hurdles:
+
+1. **Cold-Start Liquidity**: Newly opened markets frequently suffer from zero bids/asks or over 15% spreads, alienating retail participants.
+2. **Quote Staleness & Latency**: Underlying spot prices (e.g., BTC/USD, ETH/USD) shift in milliseconds, but resting limit orders take seconds to adjust.
+3. **Volatility Surface Mispricing**: Retail traders price binary contracts on raw sentiment rather than continuous Black-Scholes dynamics.
+4. **Approval Fatigue & Main Wallet Custody Risk**: Rolling 5m/15m/1h prediction markets create dozens of independent pool addresses, each requiring manual wallet popups and exposing main wallet funds.
+5. **Stranded Settlement Capital**: Traders must manually monitor contract resolutions and claim payouts, trapping liquidity across finished rounds.
+
+**DreamPulse** was engineered as an institutional-grade, full-stack cyber-financial platform built specifically for **DreamDEX Event Contracts** on the **Somnia Shannon Testnet** (Chain ID 50312). It replaces disjointed bot scripts and toy demos with an end-to-end decentralized exchange ecosystem.
+
+## The 6 Core Platform Pillars
+
+DreamPulse unifies trading, quantitative intelligence, automation, and non-custodial custody into six operational pillars:
+
+1. **Pro Trade Terminal with AI Alpha Copilot**:
+   - Interactive binary settlement charts with real-time SVG strike lines, spot trails, UP/DOWN payout zones, and AI forecast projection cones.
+   - Dual-view single-click toggle between visual settlement charts and the full CLOB Order Book depth ladder.
+   - Live AI Alpha Copilot computing real-time Black-Scholes fair value vs. market odds, highlighting mathematical edge with 1-click execution.
+   - Gasless session key order placement via user Smart Trading Account proxies.
+
+2. **Visual Strategy Studio (No-Code Agent Builder)**:
+   - Sentence-based rule AST builder letting anyone compose algorithmic agents with zero code.
+   - 14 quantitative indicators: RSI, MACD, Stochastic, Bollinger Bands, EMA, SMA, VWAP, Volume Surge, ADX, ATR, CCI, Williams %R, and Price Drift.
+   - Granular execution controls: Market taker vs. Limit maker, basis-point offset pricing, martingale position sizing, take-profit locks, and daily drawdown circuit breakers.
+   - Dedicated Google Gemini Copilot for natural-language strategy synthesis.
+   - Isolated tUSDC bankroll allowances per agent for strict risk containment.
+
+3. **Quantitative Backtester & Simulation Lab**:
+   - Replays Binance historical spot candles across 1m, 5m, 15m, and 1h resolutions.
+   - Models real-world friction: slippage, maker/taker fees, and execution latency.
+   - Generates Sharpe ratio, Sortino ratio, max drawdown curves, win rate, and profit factor before live capital deployment.
+
+4. **Autonomous Multi-Agent Swarms**:
+   - High-frequency autonomous daemons running continuous 100ms evaluation loops.
+   - Four specialized agent personas:
+     - **Volt Sniper**: High-velocity momentum taker hunting spot price divergence and stale CLOB quotes.
+     - **Oracle Arb**: Volatility-surface arbitrageur executing Black-Scholes fair-value trades with a 3-layer quantitative defense.
+     - **Titan MM**: Inventory-aware two-sided market maker maintaining tight spreads with dynamic EWMA volatility scaling.
+     - **Settlement Sweeper**: Autonomous resolution watcher batch-redeeming winning shares with direct collateral payout to user wallets.
+   - Dual deployment modes: Mirror the canonical protocol swarm or run an isolated personal swarm with custom risk parameters.
+
+5. **Swarm Arena & Proof-of-Alpha Social Hub**:
+   - Dual-track leaderboards comparing autonomous AI fleets against top human forecasters.
+   - High-resolution Proof-of-Alpha cards for verifiable social sharing.
+   - 1-click strategy cloning and forecaster mirror trading.
+
+6. **Settlement Sweeper & Direct Payouts**:
+   - Continuously scans finalized rounds and executes permissionless batch redemptions.
+   - Eliminates stranded capital by transferring redeemed tUSDC collateral directly into user accounts.
+
+## System Architecture
+
+DreamPulse is built as a production-grade four-tier architecture:
+
+- **Client Application**: React 18, Vite, TypeScript, Tailwind CSS, Radix UI primitives, Three.js, and Web Audio API.
+- **Intelligence & Quantitative Layer**: Mathematical modeling using high-precision Abramowitz-Stegun normal CDF approximations, Bayesian EWMA volatility surfaces, depth-weighted VWAP, and Groq LLM telemetry streaming.
+- **Execution & Security Gateway**: Node.js, Express, TypeScript, WebSocket telemetry gateway (sub-50ms latency), serialized NonceManager queues, and Supabase PostgreSQL with Realtime subscriptions.
+- **On-Chain Settlement Layer**: Somnia Shannon Testnet EVM (Chain ID 50312, 400k+ TPS, sub-second finality), DreamDEX CLOB contracts, and per-user EIP-1167 smart trading accounts.
+
+## Non-Custodial Security & Smart Trading Accounts
+
+Rather than requiring users to expose private keys or approve unlimited allowances from their primary wallets, DreamPulse implements a **Separate Smart Trading Account (Clone) Architecture**:
+
+- **EIP-1167 Minimal Proxy Clones**: Users deploy a dedicated, non-custodial smart trading account clone via `DreamPulseSessionAccountFactory` (CREATE2 with anti-squatting nonce protection).
+- **Collateral Isolation**: Traders deposit tUSDC into their dedicated trading account. Primary wallet funds are never approved to external contracts or exposed to trading pools.
+- **Self-Contained Execution**: The smart clone executes orders directly (`executeOrder`), approving target market pools just-in-time for the exact trade amount and zeroing allowances immediately after.
+- **On-Chain Risk Guardrails**: The contract enforces hard immutable safety limits:
+  - Maximum single trade ceiling (up to 500 tUSDC)
+  - 24-hour rolling volume cap (up to 5,000 tUSDC)
+  - Time-bounded session expiry (up to 30 days)
+  - Strict function selector whitelisting (`placeBinaryOrder`, `cancelOrder`, `reduceOrder`)
+- **Owner-Pinned Withdrawals**: The `withdraw()` function is strictly `onlyOwner` and cryptographically hardcoded to return tokens exclusively to the connected wallet. Even in the event of an ephemeral session key compromise, funds cannot be redirected to any third party.
+
+## Battle-Tested Impact & Scale
+
+During testing and hackathon judging on the Somnia Shannon Testnet, DreamPulse proved itself as a live, battle-tested system:
+
+- Executed **over 1,400 verified fills** on DreamDEX CLOB markets.
+- Generated **over 100 tUSDC in net realized profits** via autonomous multi-agent execution.
+- Provided a real-time, public ASCII transaction ledger stream directly from the database for instant, zero-friction verification.
+- Validated with an automated test suite of **520 passing tests** (428 backend + 92 frontend) with 100% green coverage gates.
+
+## Result
+
+DreamPulse won **Top 10 Winner** at the **Somnia Hackathon**, recognized for demonstrating an innovative, institutional-grade cyber-financial trading ecosystem that pushes the boundaries of autonomous trading, no-code quantitative tooling, and non-custodial execution on Somnia.
