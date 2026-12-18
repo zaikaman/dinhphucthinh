@@ -1,10 +1,10 @@
 ---
 title: "CodeForgeAI - Multi-Agent Development Platform"
 publishedAt: "2025-10-01"
-summary: "First place winner in the Agents Applications Track of the ADK-TS Hackathon. CodeForgeAI delivers a production-grade multi-agent developer platform with GitHub MCP automation."
+summary: "A team of specialized AI agents that takes a request from the first line of code through review and GitHub."
+subtitle: "First place · ADK-TS Agents Applications"
 images:
-  - "/images/projects/project-01/codeforge.jpg"
-  - "/images/projects/project-01/image-03.jpg"
+  - "/images/destinations/codeforgeai.webp"
 team:
   - name: "Thinh Dinh"
     role: "Software Engineer"
@@ -14,13 +14,13 @@ github: "https://github.com/zaikaman/CodeForgeAI"
 link: "https://github.com/zaikaman/CodeForgeAI"
 ---
 
-## Context
+## The idea
 
-Code generation alone is not enough for real developer productivity. Teams need orchestration across implementation, review, GitHub operations, testing, and communication channels.
+Writing a function is only one part of a development task. A change also needs tests, a review, and a path into the right repository.
 
-CodeForgeAI was designed as a virtual multi-agent engineering team that can receive natural language requests and execute full development workflows, not just return snippets.
+I built CodeForgeAI to route one request through those steps. Each agent has a specific job, and the orchestrator passes its work to the next agent while keeping the developer in the loop.
 
-## Product Scope
+## What I built
 
 - 10+ specialized agents for coding, review, testing, docs, and GitHub operations.
 - Intelligent orchestration and routing through a central chat/orchestrator layer.
@@ -28,22 +28,19 @@ CodeForgeAI was designed as a virtual multi-agent engineering team that can rece
 - Real-time preview and iterative workflow support for generated projects.
 - AI image generation integration for web/product asset workflows.
 
-## Agent and Workflow Architecture
+## Agent roles
 
 CodeForgeAI uses specialist agents with explicit responsibilities:
 
-- Generation agents.
-Simple and complex coding agents for different project scopes and technology demands.
+- **Generation agents.** Simple and complex coding agents for different project scopes and technology demands.
 
-- Quality agents.
-Security, bug-hunting, performance, and QA agents for multi-angle review.
+- **Quality agents.** Security, bug-hunting, performance, and QA agents for multi-angle review.
 
-- Delivery/support agents.
-Testing, documentation, and GitHub-focused execution paths.
+- **Delivery/support agents.** Testing, documentation, and GitHub-focused execution paths.
 
 The orchestrator routes tasks by intent and complexity, then chains outputs through deterministic workflows so users can iterate naturally instead of micromanaging tools.
 
-## GitHub MCP Expansion
+## GitHub tools
 
 A major component was the GitHub MCP server integration, built as a serious automation layer rather than a demo utility.
 
@@ -54,7 +51,7 @@ A major component was the GitHub MCP server integration, built as a serious auto
 
 This allowed agents to perform meaningful repository operations directly from conversational prompts.
 
-## Multi-Channel Developer Experience
+## Developer interfaces
 
 I intentionally designed CodeForgeAI to work where developers already operate:
 
@@ -65,18 +62,15 @@ I intentionally designed CodeForgeAI to work where developers already operate:
 
 The outcome is a platform that supports both focused sessions and interrupt-driven workflows.
 
-## Platform Engineering Decisions
+## Engineering decisions
 
-- Multi-model strategy.
-Different agent types can run on different model profiles to balance quality, speed, and cost.
+- **Multi-model strategy.** Different agent types can run on different model profiles to balance quality, speed, and cost.
 
-- Extensibility first.
-Agent and tool boundaries were structured so new specialist roles can be added without rewriting orchestration.
+- **Extensibility first.** Agent and tool boundaries were structured so new specialist roles can be added without rewriting orchestration.
 
-- End-to-end usefulness.
-Code generation was connected to review and deployment pathways so output is actionable.
+- **End-to-end usefulness.** Code generation was connected to review and deployment pathways so output is actionable.
 
-## ADK-TS Contributions
+## ADK-TS contributions
 
 Beyond product development, I contributed improvements back to ADK-TS integration paths, including:
 
@@ -90,6 +84,6 @@ These changes improved reliability for broader ADK-TS-based agent systems.
 
 CodeForgeAI demonstrated that multi-agent systems can move from novelty to practical engineering utility when orchestration, tooling depth, and developer UX are designed together.
 
-## Result
+## The result
 
 CodeForgeAI won **first place in the Agents Applications Track of the ADK-TS Hackathon** and validated a production-oriented approach to AI-assisted software development.

@@ -1,10 +1,10 @@
 ---
 title: "DreamPulse - AI-Powered Trading Ecosystem on Somnia"
 publishedAt: "2026-09-20"
-summary: "Top 10 Winner at the Somnia Hackathon. DreamPulse is an institutional-grade cyber-financial trading ecosystem combining an advanced CLOB terminal, AI Alpha Copilot, visual no-code strategies, and autonomous multi-agent trading swarms on Somnia."
+summary: "A trading desk where you can design an agent, test its strategy, and limit what it can spend on Somnia’s testnet."
+subtitle: "Top 10 · Somnia Hackathon"
 images:
-  - "/images/projects/project-01/dreampulse.jpg"
-  - "/images/projects/project-01/image-01.jpg"
+  - "/images/destinations/dreampulse.webp"
 team:
   - name: "Thinh Dinh"
     role: "Software Engineer"
@@ -14,19 +14,23 @@ github: "https://github.com/zaikaman/DreamPulse"
 link: "https://dreampulse-ai.vercel.app"
 ---
 
-## Context
+## The idea
 
-Decentralized Central Limit Order Book (CLOB) prediction markets are among the fastest-growing primitives in Web3. However, venues built on rolling event contracts face five severe structural hurdles:
+A five-minute prediction market leaves little time to approve each order by hand. Giving an agent full access to a wallet creates a different problem. I wanted to give the agent a budget and a deadline.
 
-1. **Cold-Start Liquidity**: Newly opened markets frequently suffer from zero bids/asks or over 15% spreads, alienating retail participants.
-2. **Quote Staleness & Latency**: Underlying spot prices (e.g., BTC/USD, ETH/USD) shift in milliseconds, but resting limit orders take seconds to adjust.
-3. **Volatility Surface Mispricing**: Retail traders price binary contracts on raw sentiment rather than continuous Black-Scholes dynamics.
-4. **Approval Fatigue & Main Wallet Custody Risk**: Rolling 5m/15m/1h prediction markets create dozens of independent pool addresses, each requiring manual wallet popups and exposing main wallet funds.
-5. **Stranded Settlement Capital**: Traders must manually monitor contract resolutions and claim payouts, trapping liquidity across finished rounds.
+I built DreamPulse for DreamDEX event contracts on the Somnia Shannon Testnet. Each agent trades through a separate account with limits enforced by the contract. The same desk lets you design rules, replay them against price history, and watch the orders arrive.
 
-**DreamPulse** was engineered as an institutional-grade, full-stack cyber-financial platform built specifically for **DreamDEX Event Contracts** on the **Somnia Shannon Testnet** (Chain ID 50312). It replaces disjointed bot scripts and toy demos with an end-to-end decentralized exchange ecosystem.
+## Market constraints
 
-## The 6 Core Platform Pillars
+On Somnia Shannon (chain ID 50312), I had to account for what happens before an order, while it waits, and after the market closes.
+
+- **Opening liquidity.** A new market can start with an empty order book or a spread above 15%.
+- **Stale quotes.** The underlying BTC or ETH price can change in milliseconds while a resting order takes seconds to update.
+- **Pricing.** A binary contract needs a probability estimate that changes with volatility and time to expiry.
+- **Repeated approvals.** Each new five-minute, fifteen-minute or hourly pool can require another wallet approval.
+- **Unclaimed payouts.** A finished round can tie up funds until the trader checks the result and claims the payout.
+
+## Trading tools
 
 DreamPulse unifies trading, quantitative intelligence, automation, and non-custodial custody into six operational pillars:
 
@@ -66,7 +70,7 @@ DreamPulse unifies trading, quantitative intelligence, automation, and non-custo
    - Continuously scans finalized rounds and executes permissionless batch redemptions.
    - Eliminates stranded capital by transferring redeemed tUSDC collateral directly into user accounts.
 
-## System Architecture
+## Architecture
 
 DreamPulse is built as a production-grade four-tier architecture:
 
@@ -75,7 +79,7 @@ DreamPulse is built as a production-grade four-tier architecture:
 - **Execution & Security Gateway**: Node.js, Express, TypeScript, WebSocket telemetry gateway (sub-50ms latency), serialized NonceManager queues, and Supabase PostgreSQL with Realtime subscriptions.
 - **On-Chain Settlement Layer**: Somnia Shannon Testnet EVM (Chain ID 50312, 400k+ TPS, sub-second finality), DreamDEX CLOB contracts, and per-user EIP-1167 smart trading accounts.
 
-## Non-Custodial Security & Smart Trading Accounts
+## Account limits
 
 Rather than requiring users to expose private keys or approve unlimited allowances from their primary wallets, DreamPulse implements a **Separate Smart Trading Account (Clone) Architecture**:
 
@@ -89,7 +93,7 @@ Rather than requiring users to expose private keys or approve unlimited allowanc
   - Strict function selector whitelisting (`placeBinaryOrder`, `cancelOrder`, `reduceOrder`)
 - **Owner-Pinned Withdrawals**: The `withdraw()` function is strictly `onlyOwner` and cryptographically hardcoded to return tokens exclusively to the connected wallet. Even in the event of an ephemeral session key compromise, funds cannot be redirected to any third party.
 
-## Battle-Tested Impact & Scale
+## Testnet results
 
 During testing and hackathon judging on the Somnia Shannon Testnet, DreamPulse proved itself as a live, battle-tested system:
 
@@ -98,6 +102,6 @@ During testing and hackathon judging on the Somnia Shannon Testnet, DreamPulse p
 - Provided a real-time, public ASCII transaction ledger stream directly from the database for instant, zero-friction verification.
 - Validated with an automated test suite of **520 passing tests** (428 backend + 92 frontend) with 100% green coverage gates.
 
-## Result
+## The result
 
 DreamPulse won **Top 10 Winner** at the **Somnia Hackathon**, recognized for demonstrating an innovative, institutional-grade cyber-financial trading ecosystem that pushes the boundaries of autonomous trading, no-code quantitative tooling, and non-custodial execution on Somnia.

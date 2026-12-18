@@ -1,10 +1,10 @@
 ---
 title: "Narrato - AI-Powered Multimedia Storyteller"
 publishedAt: "2025-04-20"
-summary: "First prize winner at Shov's Coding Challenge. Narrato turns one prompt into a complete, illustrated, narrated, and exportable story through a multi-step AI pipeline."
+summary: "One idea becomes a picture book, with a familiar cast on every page and a voice to tell the story."
+subtitle: "First prize · Shov’s Coding Challenge"
 images:
-  - "/images/projects/project-01/narrato-pic.jpg"
-  - "/images/projects/project-01/image-01.jpg"
+  - "/images/destinations/narrato.webp"
 team:
   - name: "Thinh Dinh"
     role: "Software Engineer"
@@ -14,15 +14,13 @@ github: "https://github.com/zaikaman/Narrato"
 link: "https://github.com/zaikaman/Narrato"
 ---
 
-## Context
+## The idea
 
-Narrato started from a simple question: can one prompt become a complete multimedia book experience instead of just a text completion?
+The hardest part of illustrating a story is getting the same character to turn up twice. A fox with a blue scarf on page one can easily lose it by page three.
 
-Writers and students often need more than plain text output. They need a coherent story arc, consistent characters, matching visual style, and narration they can share. I built Narrato to convert one idea into a full story package: written content, illustrations, audio narration, and PDF export.
+I built Narrato around a shared character guide. A writer gives it one prompt and gets back an illustrated story, audio narration, and a PDF to share.
 
-The project was designed and shipped as a full web app, not just a model demo, with authentication, personal story history, a public story library, and streaming progress feedback during long AI jobs.
-
-## Product Scope
+## What I built
 
 - Prompt-to-story generation powered by Gemini.
 - Paragraph-by-paragraph image generation with character and style consistency.
@@ -31,31 +29,25 @@ The project was designed and shipped as a full web app, not just a model demo, w
 - Exportable, illustrated PDF output.
 - Passwordless OTP login flow for a frictionless user experience.
 
-## Architecture and Pipeline
+## Story pipeline
 
 The core engineering decision was to split generation into deterministic stages rather than trying to produce everything in a single call.
 
-1. Prompt to story text
-Gemini generates structured story output including title, paragraphs, and moral.
+1. **Prompt to story text**. Gemini generates structured story output including title, paragraphs, and moral.
 
-2. Story analysis for consistency
-Gemini analyzes the generated text to produce:
-- A character database with visual and behavioral details.
-- An art style guide with color, lighting, and rendering direction.
+2. **Story analysis for consistency**. Gemini analyzes the generated text to produce:
+   - A character database with visual and behavioral details.
+   - An art style guide with color, lighting, and rendering direction.
 
-3. Paragraph prompt synthesis
-For each paragraph, Gemini creates detailed image prompts grounded in the character database and style guide.
+3. **Paragraph prompt synthesis**. For each paragraph, Gemini creates detailed image prompts grounded in the character database and style guide.
 
-4. Image generation and storage
-Prompts are sent to an image generation service (via Hugging Face Space), and generated assets are stored in Cloudinary.
+4. **Image generation and storage**. Prompts are sent to an image generation service (via Hugging Face Space), and generated assets are stored in Cloudinary.
 
-5. Narration generation
-Story text is converted to audio using Speechify, then uploaded and linked per story.
+5. **Narration generation**. Story text is converted to audio using Speechify, then uploaded and linked per story.
 
-6. Final assembly and persistence
-Narrato stores the full story package (text + images + audio metadata) and exposes it in user history and public browsing feeds.
+6. **Final assembly and persistence**. Narrato stores the full story package (text + images + audio metadata) and exposes it in user history and public browsing feeds.
 
-## Reliability and UX Decisions
+## Progress and recovery
 
 Long AI jobs can fail user trust if the UI appears frozen. I implemented a long-lived request pattern with Server-Sent Events so users can see live stage-by-stage progress while generation is running.
 
@@ -67,21 +59,18 @@ I also used a fallback-friendly platform strategy:
 
 This made the app feel interactive even when the full generation pipeline took significant time.
 
-## Engineering Challenges
+## Challenges
 
-- Consistency drift across images.
-The character database + style guide stage was introduced specifically to reduce visual drift.
+- **Consistency drift across images.** The character database + style guide stage was introduced specifically to reduce visual drift.
 
-- Multi-provider orchestration.
-Story, image, narration, and storage services each had different latency and failure behavior, so the pipeline had to be tolerant and observable.
+- **Multi-provider orchestration.** Story, image, narration, and storage services each had different latency and failure behavior, so the pipeline had to be tolerant and observable.
 
-- Productizing AI output.
-Moving from generated content to a usable product required authentication, history, and export, not only generation quality.
+- **Productizing AI output.** Moving from generated content to a usable product required authentication, history, and export, not only generation quality.
 
 ## Impact
 
 Narrato demonstrated that a single-prompt storytelling product can feel complete and polished when generation quality, orchestration, and user experience are designed together.
 
-## Result
+## The result
 
 Narrato won **first prize in Shov's Coding Challenge**. The project validated a full-stack approach to AI storytelling where text, image, audio, and UX pipeline design are treated as one integrated product system.

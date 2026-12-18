@@ -414,6 +414,17 @@
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 40px;
+  h2 {
+    scroll-margin-top: 8svh;
+  }
+  img {
+    width: clamp(70px, 7vw, 116px);
+    height: auto;
+    aspect-ratio: 1.6;
+    object-fit: cover;
+    object-position: 80% center;
+    border-radius: 5px;
+  }
   input {
     border: 1px solid rgba(255, 255, 255, 0.57);
     border-radius: 40px;
@@ -444,10 +455,10 @@
   }
   li a {
     display: grid;
-    grid-template-columns: 1fr 2fr 4em 1em;
+    grid-template-columns: auto 1fr 2fr 4em 1em;
     align-items: center;
     gap: 1.6em;
-    padding: 1.45em 0;
+    padding: 1em 0;
     border-top: 1px solid rgba(206, 226, 240, 0.25);
     &:hover {
       color: rgb(255, 224, 125);
@@ -623,8 +634,15 @@
     grid-template-columns: 1fr;
     gap: 24px;
     li a {
-      grid-template-columns: 1fr auto auto;
-      gap: 8px 16px;
+      grid-template-columns: auto 1fr auto;
+      gap: 6px 12px;
+      img {
+        width: 58px;
+        aspect-ratio: 1.2;
+      }
+      time {
+        display: none;
+      }
     }
     span {
       grid-row: 2;
@@ -658,6 +676,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  :global(html):has(.flight) {
+    scroll-behavior: auto !important;
+  }
   .flight *,
   .flight *::before {
     animation: none !important;
@@ -716,4 +737,3 @@
     background-size: contain;
   }
 }
-

@@ -1,13 +1,13 @@
+import { person, social } from "@/resources";
 import { Column, Row } from "@once-ui-system/core";
 import Image from "next/image";
 import Link from "next/link";
-import { FiArrowDown, FiArrowUpRight, FiArrowUp } from "react-icons/fi";
-import { person, social } from "@/resources";
-import { MotionProvider, Airplane, Location, Sound, ProjectIndex, type Project } from "./Controls";
+import { FiArrowDown, FiArrowUp, FiArrowUpRight } from "react-icons/fi";
+import { Airplane, Location, MotionProvider, type Project, ProjectIndex, Sound } from "./Controls";
 import "./font.css";
 import "@fontsource/caveat/latin-500.css";
-import { Pilot } from "./Pilot";
 import styles from "./Flight.module.scss";
+import { Pilot } from "./Pilot";
 
 const selections = [
   {
@@ -36,19 +36,19 @@ const selections = [
   },
 ];
 
-function Navigation() {
+export function Navigation({ projects = false }: { projects?: boolean }) {
   return (
     <Row as="header" horizontal="between" vertical="center" className={styles.header}>
-      <a className={styles.logo} href="#home" aria-label="Thinh Dinh home">
+      <a className={styles.logo} href={projects ? "/" : "#home"} aria-label="Thinh Dinh home">
         <svg viewBox="0 0 81 42" width="70" fill="currentColor">
           <title>Thinh Dinh</title>
           <path d="M9 3h37l-3 10H31l-8 26H11l8-26H6zM49 3h13c13 0 20 7 16 20-3 10-12 16-24 16H33l7-23h12l-4 13h7c6 0 10-3 11-8 2-6-1-8-7-8H46z" />
         </svg>
       </a>
       <nav aria-label="Portfolio">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a className={styles.contactLink} href="#contact">
+        <a href={projects ? "/#all-projects" : "#work"}>{projects ? "All projects" : "Work"}</a>
+        <a href="/#about">About</a>
+        <a className={styles.contactLink} href="/#contact">
           Contact <FiArrowUpRight aria-hidden />
         </a>
       </nav>

@@ -1,10 +1,10 @@
 ---
 title: "RogueAgent - Autonomous Trading Intelligence Swarm"
 publishedAt: "2025-11-15"
-summary: "First place winner at the Agent Arena Hackathon. RogueAgent is a multi-agent crypto intelligence and execution system built for 24/7 analysis, signal generation, and autonomous futures workflows."
+summary: "A network of AI agents that scans crypto markets, filters duplicate signals, and follows each alert through execution."
+subtitle: "First place · Agent Arena Hackathon"
 images:
-  - "/images/projects/project-01/rogueagent.jpg"
-  - "/images/projects/project-01/image-01.jpg"
+  - "/images/destinations/rogueagent.webp"
 team:
   - name: "Thinh Dinh"
     role: "Software Engineer"
@@ -14,13 +14,13 @@ github: "https://github.com/zaikaman/RogueAgent"
 link: "https://github.com/zaikaman/RogueAgent"
 ---
 
-## Context
+## The idea
 
-Manual crypto analysis breaks down under market velocity. Data is fragmented across exchanges, social channels, on-chain activity, and derivatives positioning.
+Price feeds, news, and onchain activity change at different speeds. An agent that treats every update as a new idea can easily publish the same alert twice.
 
-RogueAgent was built as an autonomous swarm architecture that continuously scans, analyzes, scores, and publishes high-conviction opportunities while also supporting automated execution flows.
+I built RogueAgent as a series of specialists. Separate agents scan markets, score candidates, write alerts, and monitor what happens after publication. Each stage can reject an idea before it travels further.
 
-## Product Scope
+## What I built
 
 - Multi-agent architecture covering scanner, analyzer, writer, publisher, monitor, and futures execution roles.
 - Data fusion from market feeds, social/news context, and on-chain indicators.
@@ -28,26 +28,21 @@ RogueAgent was built as an autonomous swarm architecture that continuously scans
 - Tiered distribution across private and public channels.
 - Hyperliquid futures support for testnet and mainnet execution modes.
 
-## Swarm Architecture
+## Agent roles
 
 RogueAgent is organized around a coordinated pipeline:
 
-1. Orchestrator
-Schedules runs, prevents overlapping cycles, manages quotas, and routes data to specialist agents.
+1. **Orchestrator**. Schedules runs, prevents overlapping cycles, manages quotas, and routes data to specialist agents.
 
-2. Scanner
-Uses a bias-first methodology (LONG, SHORT, or NEUTRAL) before selecting candidate markets.
+2. **Scanner**. Uses a bias-first methodology (LONG, SHORT, or NEUTRAL) before selecting candidate markets.
 
-3. Analyzer
-Applies technical, sentiment, and context scoring to convert candidates into structured signals.
+3. **Analyzer**. Applies technical, sentiment, and context scoring to convert candidates into structured signals.
 
-4. Writer and Publisher
-Transforms outputs into distribution-ready messaging with tiered timing across channels.
+4. **Writer and Publisher**. Transforms outputs into distribution-ready messaging with tiered timing across channels.
 
-5. Signal Monitor
-Tracks active and pending signals, updates status, and triggers TP/SL style lifecycle events.
+5. **Signal Monitor**. Tracks active and pending signals, updates status, and triggers TP/SL style lifecycle events.
 
-## Signal Quality Methodology
+## Signal quality
 
 I designed RogueAgent to reject weak setups by default.
 
@@ -58,7 +53,7 @@ I designed RogueAgent to reject weak setups by default.
 
 The system also includes upgraded chart intelligence paths (including generated chart analysis and multi-timeframe context) to improve decision quality.
 
-## Futures Execution Layer
+## Futures execution
 
 RogueAgent supports autonomous perpetual futures workflows on Hyperliquid.
 
@@ -69,7 +64,7 @@ RogueAgent supports autonomous perpetual futures workflows on Hyperliquid.
 
 This moves the platform from "analysis-only" into a true research-to-execution system.
 
-## ADK-TS and Tooling Strategy
+## ADK-TS and tooling
 
 RogueAgent was implemented with ADK-TS patterns for agent construction and structured outputs.
 
@@ -79,7 +74,7 @@ RogueAgent was implemented with ADK-TS patterns for agent construction and struc
 
 This architecture was important for stability and for evolving the platform quickly.
 
-## Operator Experience
+## Operator tools
 
 I also treated observability as a product requirement:
 
@@ -91,6 +86,6 @@ I also treated observability as a product requirement:
 
 RogueAgent proved that a disciplined multi-agent design can produce a practical autonomous intelligence stack for volatile markets without sacrificing risk controls.
 
-## Result
+## The result
 
 RogueAgent won **first place in the Agent Arena Hackathon** and demonstrated a full-cycle approach from market intelligence to actionable and executable trade workflows.

@@ -1,5 +1,5 @@
-import { getPosts } from "@/utils/utils";
 import { baseURL, routes as routesConfig } from "@/resources";
+import { getPosts } from "@/utils/utils";
 
 export default async function sitemap() {
   const works = routesConfig["/work"]
@@ -10,7 +10,8 @@ export default async function sitemap() {
     : [];
 
   const activeRoutes = Object.keys(routesConfig).filter(
-    (route) => route !== "/about" && routesConfig[route as keyof typeof routesConfig],
+    (route) =>
+      route !== "/about" && route !== "/work" && routesConfig[route as keyof typeof routesConfig],
   );
 
   const routes = activeRoutes.map((route) => ({

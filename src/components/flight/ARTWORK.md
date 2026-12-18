@@ -1,6 +1,6 @@
 # Flight artwork
 
-The three painted backgrounds were created with built-in ImageGen and encoded as WebP. The site uses the original project covers and portrait from this repository. The aircraft is built in Three.js. Its static fallback at `public/images/flight/biplane.webp` is a transparent render of that model.
+The three painted backgrounds were created with built-in ImageGen and encoded as WebP. The portrait comes from this repository. The aircraft is built in Three.js. Its static fallback at `public/images/flight/biplane.webp` is a transparent render of that model.
 
 ## Opening sky
 
@@ -47,3 +47,67 @@ Left 40% of the frame is a deep dark petrol blue interior wall in shadow. Keep t
 Use case: stylized-concept
 Asset type: Transparent isolated cloud bank layer to fly through. Landscape 3:2. True alpha channel.
 A single exquisite wide billowing mass of clouds at golden hour, a dense bank of cumulus in three large overlapping lobes with wispy vapor edges, painterly hand painted background art for cinematic anime film. Fluffy sunlit edges in luminous apricot and warm vanilla, cooling to rich periwinkle and dusty deep indigo blue in shadow underneath. Very soft brush textures, atmospheric volume, beautiful intricately detailed edges. The cloud is seen from the side, like a mountain of cotton. Fully opaque and dense in the middle, isolated completely with no sky at all around it, no environment, no land or objects, no text, no lines, no shadows on ground. Wide format, keep entire silhouette within picture. Transparent background.
+
+## Project destinations
+
+Built-in ImageGen created the nine scenic backgrounds. Each full prompt uses the opening, one subject below, and the composition instructions in that order. The same WebP files appear in the portfolio, project gallery, and case studies. They illustrate each project’s theme.
+
+Use case: stylized-concept. Full bleed ultra-wide cinematic landscape 16:9 illustration. Original scenic key art for a developer portfolio in the style of a masterfully hand-painted animated aviation adventure feature film, with the rich colors of a vintage travel poster, tactile brushwork, luminous cinematic atmosphere, detail and epic depth.
+
+### narrato
+
+`public/images/destinations/narrato.webp`
+
+Subject: A colossal open antique storybook with thick ivory parchment pages and deep red leather binding floating in midair above a sea of clouds at twilight. A beautiful tiny lantern-lit Vietnamese hillside village, trees, winding river, pagoda and mountains spring from its open pages like an elaborate magical pop-up book. Tiny curling golden firefly trails wind from the pages to the sky. Midnight cobalt blue overhead, tangerine rim light and pink clouds. Wide view, the entire open book must be clearly visible in right half.
+
+### dreampulse
+
+`public/images/destinations/dreampulse.webp`
+
+Subject: A towering retro-futurist weather observatory on a jagged emerald island high above luminous rolling sapphire waves and clouds. An enormous pale turquoise luminous circular holographic oscilloscope floats vertically above its central spire casting a reflection in the sea. A single sharp bright cyan pulsing waveform runs horizontally across the circular instrument. Navy night sky turning to aqua and violet at the horizon. Copper hardware, many tiny lit windows and intricate decks, breathtaking electric glow.
+
+### kaspaclash
+
+`public/images/destinations/kaspaclash.webp`
+
+Subject: An extraordinary ancient round stone fighting arena floating amid billowing storm clouds above a volcanic mountain range. The circular fighting ring has glowing orange fissures and intricate cyan light inlaid across the floor, broken monumental stone pillars with red fabric banners, flames and sparks. Two tiny opposing original helmeted armored warriors face each other on the platform. Dramatic orange sunset against cool deep teal clouds. Bird's eye three-quarter view showing the whole arena.
+
+### vibelaunchai
+
+`public/images/destinations/vibelaunchai.webp`
+
+Subject: A charming 1960s retro-futuristic red and white rocket ship with fins, portholes and copper detailing, blasting diagonally up to the right into a starry deep violet dusk above a small tropical spaceport on an island. Spectacular exhaust plume of luminous peach light and billowing pink and lavender vapor. Warm orange lit gantry, deep purple-blue evening sky. Entire rocket must be visible, strong dynamic silhouette.
+
+### chronicleai
+
+`public/images/destinations/chronicleai.webp`
+
+Subject: A fantastical soaring stone and brass clock tower rising from a lush green floating karst island in the clouds. Stunning cream illuminated clock face, intricate moving gears and smaller brass orreries, magnificent curved tiled rooftops and an elaborate spiraling wooden library high in the air. Jade-green and deep petrol blue sky, sunbeams and pale golden sunrise in the mist. Small suspended bridges and distant islands.
+
+### clashx
+
+`public/images/destinations/clashx.webp`
+
+Subject: A dramatic aerial view of a gigantic ocean harbor with two huge, sleek retro racing hydrofoil vessels in a tight turn around a tall red and white lighthouse buoy. One vermilion and one electric blue, leaving two dazzling curving white foam trails through an intense midnight blue sea. Tiny distant harbor lights, sunset orange clouds and dramatic coastal cliffs. Both boats visible in right half of image.
+
+### codeforgeai
+
+`public/images/destinations/codeforgeai.webp`
+
+Subject: A fantastical industrial aerial shipyard floating above the clouds with a gigantic glowing furnace at its heart. A team of small charming original worker robots with brass bodies and bright round eyes are welding a red biplane wing in a workshop on the deck. Cranes, mechanical arms, smoke stacks, delicate scaffolding, warm copper sunset glints and flying sparks against a deep azure blue sky. Medium-close view of the workers and one wing.
+
+### legaleagle
+
+`public/images/destinations/legaleagle.webp`
+
+Subject: A majestic realistic golden eagle with wings fully spread, soaring with a large rolled ivory parchment contract tied with a bright red ribbon and wax seal clutched in its talons. Far below is an elegant old sandstone courthouse with broad staircases and pillars high above clouds. Amber sunbeams, distant mountain ridges and dark indigo blue sky. Fully visible eagle on the RIGHT in the light, dramatic foreshortening.
+
+### rogueagent
+
+`public/images/destinations/rogueagent.webp`
+
+Subject: An atmospheric nighttime mountain of secret listening stations above mist and clouds. One enormous dark parabolic satellite dish with scarlet lit rim tilts toward the stars on a jagged black cliff, accompanied by several smaller distant dishes with red beacon lights. Tiny switchback roads and research stations in the valley. Striking crimson aurora glimmers across the upper right, a thin crescent moon, deep midnight indigo starlit sky.
+
+### Shared composition instructions
+
+Composition CRUCIAL: this is a WEBSITE BACKGROUND. Place the entire main subject in the RIGHT HALF centered at 73 percent width and 49 percent height. It should be LARGE and iconic, from x=52% to 94%, not cut off. The entire LEFT HALF must stay very dark in shadow, spacious negative space of deep blue subdued sky or haze with only distant silhouettes, for white text to be added later. Strong golden rim light from the far right. Put the horizon low. Silhouette layers of cloud banks or mist near the very bottom edge. No text, no lettering, no UI elements, no logos, no borders, no overlay, no graphic marks. No airplanes flying in the sky.

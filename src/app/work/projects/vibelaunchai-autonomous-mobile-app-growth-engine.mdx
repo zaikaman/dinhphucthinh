@@ -1,10 +1,10 @@
 ---
 title: "VibeLaunch AI - Autonomous Mobile App Growth & Promotion Engine"
 publishedAt: "2026-08-28"
-summary: "1st Place Winner in both Business Success Track and Global Impact Track at HackOnVibe 2026. VibeLaunch AI is an autonomous, code-first growth engine that transforms git tags and app store URLs into 30fps Remotion viral teasers, multilingual ASO matrices, Reddit/X community demand radar, and universal smart routing."
+summary: "A release tag turns into a narrated app trailer, localized store listings, and a link for every device."
+subtitle: "Two first-place wins · HackOnVibe"
 images:
-  - "/images/projects/project-01/vibelaunchai.jpg"
-  - "/images/projects/project-01/image-01.jpg"
+  - "/images/destinations/vibelaunchai.webp"
 team:
   - name: "Thinh Dinh"
     role: "Software Engineer"
@@ -14,13 +14,13 @@ github: "https://github.com/zaikaman/VibeLaunchAI"
 link: "https://dorahacks.io/buidl/47982"
 ---
 
-## Context
+## The idea
 
-Every year, over **100,000 mobile applications** are built and published. Yet, **over 95% fail within their first 90 days**. The root cause is almost never code quality—it is **distribution friction**. Indie mobile developers, solo founders, and "vibe coders" face steep operational barriers when launching: strict App Store character constraints, complex multilingual localization across 5+ markets, expensive video production bottlenecks for TikTok and Reels, and missed high-intent user discussions across Reddit and X.
+Publishing an app leaves a second job for the developer. The store needs new copy, the trailer needs updated screenshots, and the links in the announcement have to work on three kinds of devices.
 
-**VibeLaunch AI** was engineered to solve distribution friction by transforming mobile app marketing into an **autonomous, code-first engineering workflow**. With a single GitHub release webhook or 1-line REST trigger, VibeLaunch AI ingests the mobile app's metadata, screenshots, or store URL, executing **6 parallel growth engines** automatically.
+I connected those tasks to the release itself. VibeLaunch AI takes a GitHub release event, a store link, or app metadata and runs six launch tasks in parallel.
 
-## The 6 Core Growth Engines
+## Launch tools
 
 1. **Autonomous App Store Optimizer (ASO) & Competitor Gap Matrix**:
    - Enforces strict character limits (Title ≤ 30c, Subtitle ≤ 30c, Keywords ≤ 100c) with zero trailing prepositions or truncations.
@@ -50,14 +50,14 @@ Every year, over **100,000 mobile applications** are built and published. Yet, *
    - Dispatches formatted **Discord Rich Embeds** and **Slack Block Kit** alerts.
    - Protected with HMAC-SHA256 stateless capability authorization and strict SSRF private network isolation.
 
-## Product Scope & Surfaces
+## The interface
 
 - **1-Click Store URL Import**: Paste any App Store or Google Play link to automatically extract live icons, ratings, screenshots, and descriptions.
 - **Interactive In-Browser Remotion Player**: Frame-accurate 30fps preview with timeline scrubbing, device frame swapping, and live audio mixing.
 - **Interactive Device Emulator**: Real-time preview sandbox for testing iOS, Android, and Desktop deep-link routing and QR code generation.
 - **Live Outbound Dispatcher**: Instant webhook notifications to Discord servers and Slack channels triggered on release events.
 
-## System Architecture & Technology Stack
+## Architecture
 
 VibeLaunch AI is structured as a full-stack monorepo uniting an Express backend, React client, Remotion video engine, and external AI services:
 
@@ -69,19 +69,19 @@ VibeLaunch AI is structured as a full-stack monorepo uniting an Express backend,
 - **Database & Persistence**: Supabase PostgreSQL for apps, storyboards, ASO packages, and referral attribution telemetry.
 - **Frontend Dashboard**: React 18, Vite, and responsive dark-mode glassmorphic interface.
 
-## Key Engineering Decisions
+## Engineering decisions
 
 - **Stateless Anonymous Capability Authorization**: Eliminates signup friction during hackathon evaluation by issuing HMAC-SHA256 capability tokens (`v1.<payload>.<sig>`) that cryptographically enforce ownership on all app mutations (`PATCH`, `DELETE`, webhook configs, ASO/video artifacts).
 - **Client-Side Hardware MP4 Encoding**: Uses `@remotion/web-renderer` with WebCodecs to render vertical 9:16 MP4 videos directly on the client's GPU, dropping cloud rendering costs to zero.
 - **Strict Store Constraint Enforcement**: Zero-tolerance regex and length validation ensuring titles, subtitles, keywords, and Product Hunt taglines never cut off mid-word or violate character maximums.
 - **SSRF Network Isolation**: Webhook endpoints enforce strict domain allowlists (official Discord and Slack API hosts only), block loopback/private IP ranges (`127.0.0.1`, `10.x`, `192.168.x`, `169.254.x`), and use 5-second abort controller timeouts.
 
-## Production Standards & Verification
+## Tests and costs
 
 - **82 Automated Tests Passing**: Comprehensive test coverage across 13 test suites (`Vitest` + `Supertest`) validating stateless HMAC authorization, User-Agent resolution, deep linking, SSRF filtering, and orchestrator pipelines.
 - **100% Production Backend**: Zero mock endpoints, real asynchronous pipelines, Supabase PostgreSQL persistence, and hardware-accelerated WebCodecs rendering.
 - **High-Margin Unit Economics**: Sub-$0.03 compute cost per full release bundle, offering >94% gross margin for commercial deployment.
 
-## Result
+## The result
 
 VibeLaunch AI won **First Place in both Business Track ($150 Prize Pool) and Global Impact Track** at **HackOnVibe 2026**, judged by industry representatives from US Big Tech (including Salesforce), recognized for delivering the most practical and functional code integration for mobile application growth and automated promotion.

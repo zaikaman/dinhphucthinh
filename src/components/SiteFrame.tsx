@@ -1,14 +1,21 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { Background, Flex, RevealFx, type opacity, type SpacingToken } from "@once-ui-system/core";
 import { effects, protectedRoutes, routes } from "@/resources";
-import { Header } from "./Header";
+import { Background, Flex, RevealFx, type SpacingToken, type opacity } from "@once-ui-system/core";
+import { usePathname } from "next/navigation";
 import { Footer } from "./Footer";
+import { Header } from "./Header";
 import { RouteGuard } from "./RouteGuard";
 
 export function SiteFrame({ children }: { children: React.ReactNode }) {
-  if (usePathname() === "/" && routes["/"] && !protectedRoutes["/"]) return children;
+  const path = usePathname();
+  const section = path.startsWith("/work/") ? "/work" : path;
+  if (
+    (!(section in routes) || routes[section as keyof typeof routes]) &&
+    !protectedRoutes[section as keyof typeof protectedRoutes] &&
+    !protectedRoutes[path as `/${string}`]
+  )
+    return children;
 
   return (
     <>

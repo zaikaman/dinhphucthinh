@@ -1,10 +1,10 @@
 ---
 title: "ClashX - Autonomous Trading Bot Platform"
 publishedAt: "2026-04-24"
-summary: "Grand Prize winner and Trading Applications & Bots Track winner at the Pacifica Hackathon. ClashX is a production-grade autonomous trading bot platform built on Pacifica Perpetuals."
+summary: "A visual bot builder for composing, testing, and running trading strategies on Pacifica."
+subtitle: "Grand Prize & Trading Applications · Pacifica Hackathon"
 images:
-  - "/images/projects/project-01/clashx.jpg"
-  - "/images/projects/project-01/image-01.jpg"
+  - "/images/destinations/clashx.webp"
 team:
   - name: "Thinh Dinh"
     role: "Software Engineer"
@@ -14,13 +14,13 @@ github: "https://github.com/zaikaman/ClashX"
 link: "https://github.com/zaikaman/ClashX"
 ---
 
-## Context
+## The idea
 
-Most perpetuals users still trade manually, which creates emotional decisions and inconsistent execution.
+I wanted a trader to be able to draw a strategy, replay it on historical data, then run it without keeping a browser tab open.
 
-ClashX was built to shift users from manual trading into bot operations with clear strategy rules, delegated execution, and transparent monitoring on Pacifica Perpetuals.
+ClashX connects a visual editor to background workers. The same platform lets people inspect other strategies, make their own copies, and track how each bot behaves.
 
-## Product Scope
+## What I built
 
 - Visual bot builder with graph-based strategy composition.
 - AI copilot that can generate and refine trading strategies from natural language.
@@ -30,7 +30,7 @@ ClashX was built to shift users from manual trading into bot operations with cle
 - Backtesting lab for historical validation before live deployment.
 - Telegram integration for alerts and portfolio visibility.
 
-## Core Architecture
+## Architecture
 
 ClashX was implemented as a full-stack platform:
 
@@ -40,26 +40,22 @@ ClashX was implemented as a full-stack platform:
 - Supabase PostgreSQL for strategy definitions, execution events, metrics, and social data.
 - Pacifica REST and WebSocket integrations for market data and order workflows.
 
-## Key Engineering Decisions
+## Engineering decisions
 
-- Delegated wallet authorization.
-Execution rights are delegated without custody so users keep control of funds while enabling automation.
+- **Delegated wallet authorization.** Execution rights are delegated without custody so users keep control of funds while enabling automation.
 
-- Validation-first strategy system.
-The builder validates graph structure, required risk settings, and action paths before deployment.
+- **Validation-first strategy system.** The builder validates graph structure, required risk settings, and action paths before deployment.
 
-- Reliability under realtime load.
-Workers include idempotent execution claims and detailed event logs to prevent duplicate orders and improve auditability.
+- **Reliability under realtime load.** Workers include idempotent execution claims and detailed event logs to prevent duplicate orders and improve auditability.
 
-- Product depth over demo polish.
-The scope included marketplace, trust scoring, and portfolio automation to deliver an operational product, not a single feature prototype.
+- **Product depth over demo polish.** The scope included marketplace, trust scoring, and portfolio automation to deliver an operational product, not a single feature prototype.
 
-## Hackathon Impact
+## Hackathon impact
 
 ClashX combined four track dimensions in one platform: trading automation, analytics, social mechanics, and DeFi composability.
 
 The project proved that Pacifica infrastructure can support a full autonomous trading product with both beginner-friendly UX and advanced strategy controls.
 
-## Result
+## The result
 
 ClashX won the **Grand Prize (Best Overall)** and the **Trading Applications & Bots Track Prize** at the Pacifica Hackathon, becoming my 6th hackathon win.

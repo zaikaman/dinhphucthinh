@@ -1,7 +1,8 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { FiArrowUpRight, FiPause, FiPlay, FiMapPin } from "react-icons/fi";
+import Image from "next/image";
+import { type ReactNode, createContext, useContext, useEffect, useRef, useState } from "react";
+import { FiArrowUpRight, FiMapPin, FiPause, FiPlay } from "react-icons/fi";
 import styles from "./Flight.module.scss";
 
 function useMotion() {
@@ -197,6 +198,7 @@ export function ProjectIndex({ projects }: { projects: Project[] }) {
         {shown.map((p) => (
           <li key={p.slug}>
             <a href={`/work/${p.slug}`}>
+              <Image src={p.image} width={120} height={68} alt="" />
               <strong>{p.name}</strong>
               <span>{p.subject}</span>
               <time>{p.year}</time>
