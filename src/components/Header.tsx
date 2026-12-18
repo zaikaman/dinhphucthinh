@@ -93,19 +93,10 @@ export const Header = () => {
               {routes["/about"] && (
                 <>
                   <Row s={{ hide: true }}>
-                    <ToggleButton
-                      prefixIcon="person"
-                      href="/about"
-                      label={about.label}
-                      selected={pathname === "/about"}
-                    />
+                    <ToggleButton prefixIcon="person" href={about.path} label={about.label} />
                   </Row>
                   <Row hide s={{ hide: false }}>
-                    <ToggleButton
-                      prefixIcon="person"
-                      href="/about"
-                      selected={pathname === "/about"}
-                    />
+                    <ToggleButton prefixIcon="person" href={about.path} />
                   </Row>
                 </>
               )}

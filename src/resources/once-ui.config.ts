@@ -30,35 +30,26 @@ const display: DisplayConfig = {
 
 // Enable password protection on selected routes
 // Set password in the .env file, refer to .env.example
-const protectedRoutes: ProtectedRoutesConfig = {
-};
+const protectedRoutes: ProtectedRoutesConfig = {};
 
 // Import and set font for each variant
-import { Geist } from "next/font/google";
-import { Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
-const heading = Geist({
+const heading = localFont({
+  src: "../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
   variable: "--font-heading",
-  subsets: ["latin"],
-  display: "swap",
 });
-
-const body = Geist({
+const body = localFont({
+  src: "../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
   variable: "--font-body",
-  subsets: ["latin"],
-  display: "swap",
 });
-
-const label = Geist({
+const label = localFont({
+  src: "../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
   variable: "--font-label",
-  subsets: ["latin"],
-  display: "swap",
 });
-
-const code = Geist_Mono({
+const code = localFont({
+  src: "../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2",
   variable: "--font-code",
-  subsets: ["latin"],
-  display: "swap",
 });
 
 const fonts: FontsConfig = {

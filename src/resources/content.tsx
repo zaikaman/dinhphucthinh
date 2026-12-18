@@ -80,7 +80,7 @@ const home: Home = {
 };
 
 const about: About = {
-  path: "/about",
+  path: "/#about",
   label: "About",
   title: `About – ${person.name}`,
   description: `Meet ${person.name}, ${person.role} from ${person.location}`,
